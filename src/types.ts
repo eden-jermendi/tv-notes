@@ -8,3 +8,10 @@ export type EpisodeNote = {
   createdAt: string
   updatedAt: string
 }
+
+export type EpisodeNoteDraft = {
+  showTitle: string
+  seasonNumber: string
+  episodeNumber: string
+  rawNotes: string
+}
