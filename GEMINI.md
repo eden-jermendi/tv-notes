@@ -652,9 +652,9 @@ Do not commit directly to `main`.
 
 The repository owner manages branching, commits, pushes, and pull requests by default.
 
-Git and GitHub access is available for inspection and editing, but this does not grant standing permission to perform repository operations.
+Git and GitHub access is available for inspection and editing, always suggest a commit note only once previous phase has been confirmed by repo owner.
 
-Only perform the following when the repository owner explicitly requests them:
+Then proceed with this as appropaite for the prior phase, only once confirmed by repo owner:
 
 * create or switch branches;
 * stage files;

@@ -27,10 +27,12 @@ export function loadNotes(): EpisodeNote[] {
 /**
  * Saves the complete episode-note array to localStorage.
  */
-export function saveNotes(notes: EpisodeNote[]): void {
+export function saveNotes(notes: EpisodeNote[]): boolean {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+    return true;
   } catch (error) {
     console.error('[Storage Error] Failed to save episode notes to localStorage:', error);
+    return false;
   }
 }
