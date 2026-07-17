@@ -5,16 +5,22 @@ interface EpisodeEditorProps {
   draft: EpisodeNoteDraft;
   errors: Partial<Record<keyof EpisodeNoteDraft, string>>;
   saveStatus: 'idle' | 'success' | 'error';
+  isEditing: boolean;
+  isDirty: boolean;
   onChange: (updatedDraft: EpisodeNoteDraft) => void;
   onSubmit: (e: FormEvent) => void;
+  onNewNote: () => void;
 }
 
 export function EpisodeEditor({
   draft,
   errors,
   saveStatus,
+  isEditing,
+  isDirty,
   onChange,
   onSubmit,
+  onNewNote,
 }: EpisodeEditorProps) {
   const handleChange = (field: keyof EpisodeNoteDraft, value: string) => {
     onChange({
@@ -25,6 +31,17 @@ export function EpisodeEditor({
 
   return (
     <form onSubmit={onSubmit} className="editor-form" noValidate>
+      <div className="editor-header">
+        <p className="card-placeholder-title">
+          {isEditing ? `Editing: ${draft.showTitle || 'Untitled'}` : 'Create new note'}
+        </p>
+        {isDirty && (
+          <span className="unsaved-status-badge" role="status" aria-live="polite">
+            Unsaved changes
+          </span>
+        )}
+      </div>
+
       <div className="form-group">
         <label htmlFor="showTitle" className="form-label">
           Show Title
@@ -107,10 +124,16 @@ export function EpisodeEditor({
         )}
       </div>
 
-      <div className="form-actions">
+      <div className="form-actions-row">
         <button type="submit" className="btn-primary">
-          Save episode note
+          {isEditing ? 'Update episode note' : 'Save episode note'}
         </button>
+
+        {(isEditing || isDirty) && (
+          <button type="button" className="btn-secondary" onClick={onNewNote}>
+            New note
+          </button>
+        )}
       </div>
 
       {saveStatus === 'success' && (
